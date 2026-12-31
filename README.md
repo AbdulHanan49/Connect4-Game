@@ -1,123 +1,55 @@
-# Connect 4 Game
+# Connect 4
 
-Welcome to the **Connect 4 Game**! This is a console-based implementation of the classic **Connect 4** game where two players take turns dropping their tokens into a grid to connect four in a row (horizontally, vertically, or diagonally).
+The classic two-player game in the Windows console, written in C++. Players type their names, take turns picking a column, and the token falls into place with a short animation. First to line up four wins.
 
-## Table of Contents
-- [Overview](#overview)
-- [Features](#features)
-- [How to Run](#how-to-run)
-- [Gameplay](#gameplay)
-  - [How to Play](#how-to-play)
-  - [Example Board](#example-board)
-  - [Example Output](#example-output)
-- [Code Overview](#code-overview)
-- [Contributing](#contributing)
-  
-## Overview
+```
+  1   2   3   4   5   6   7
++---+---+---+---+---+---+---+
+| - | - | - | - | - | - | - |
++---+---+---+---+---+---+---+
+| - | - | - | - | - | - | - |
++---+---+---+---+---+---+---+
+| - | - | - | - | - | - | - |
++---+---+---+---+---+---+---+
+| - | - | - | - | - | - | - |
++---+---+---+---+---+---+---+
+| - | X | O | - | - | - | - |
++---+---+---+---+---+---+---+
+| X | O | X | O | - | - | - |
++---+---+---+---+---+---+---+
+```
 
-This game provides a two-player experience where users can:
-- Enter custom names for Player 1 and Player 2.
-- Take turns selecting a column to drop their tokens.
-- Watch real-time token drop animations.
-- Automatically detect the winner (or a draw) based on the grid.
+## What it does
 
-## Features
+- Two players on one keyboard, each with their own name
+- Tokens drop down the column with a small animation
+- Stops you from playing into a full column
+- Checks for four in a row horizontally, vertically and on both diagonals
 
-- Two-player local gameplay.
-- Winner detection for horizontal, vertical, and diagonal matches.
-- Animated token drop simulation.
-- Simple and interactive console interface.
+## How the code is laid out
 
-## How to Run
+Everything is in `Connect4/Connect4.cpp`, around 160 lines, built around one `Connect4` struct:
 
-### Prerequisites
-1. Install a C++ compiler (e.g., `g++`).
-2. Ensure a terminal or console is available.
+- `initialize` sets up an empty 6 by 7 board
+- `displayBoard` draws the grid
+- `makeMove` checks the column and places the token
+- `simulateDrop` animates the fall
+- `checkWinner` scans the board after each move
 
-### Steps
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/yourusername/Connect4-Game.git
-   cd Connect4-Game
+## Running it
 
-    Compile the code:
+The easiest way is Visual Studio: open `Connect4.sln` and press F5.
 
-g++ -o connect4 game.cpp
+With g++ on Windows (MinGW):
 
-Run the game:
+```bash
+g++ Connect4/Connect4.cpp -o connect4
+connect4
+```
 
-    ./connect4
+It includes `windows.h`, so to build on macOS or Linux, delete that line first.
 
-Gameplay
-How to Play
+## What I'd add
 
-    Players enter their names at the start of the game.
-    On their turn, each player selects a column (1–7) to drop their token (X or O).
-    The game continues until:
-        A player connects four tokens in a row.
-        The grid is completely filled, resulting in a draw.
-
-Example Board
-
-     ======================================
-                   CONNECT 4
-     ======================================
-
-       1   2   3   4   5   6   7
-     +---+---+---+---+---+---+---+
-     | - | - | - | - | - | - | - |
-     +---+---+---+---+---+---+---+
-     | - | - | - | - | - | - | - |
-     +---+---+---+---+---+---+---+
-     | - | - | - | - | - | - | - |
-     +---+---+---+---+---+---+---+
-     | - | - | - | - | - | - | - |
-     +---+---+---+---+---+---+---+
-     | - | - | - | - | - | - | - |
-     +---+---+---+---+---+---+---+
-     | X | - | - | - | - | - | - |
-     +---+---+---+---+---+---+---+
-
-Example Output
-
-WELCOME TO THE CONNECT 4 GAME!
-======================================
-Enter name for Player 1: Alice
-Enter name for Player 2: Bob
-
-Alice's turn (X). Choose a column: 3
-Board Updated...
-Bob's turn (O). Choose a column: 3
-Board Updated...
-
-Hurrah!! Alice Wins the Game!
-
-Code Overview
-
-The game logic is encapsulated in the Connect4 structure, with the following key components:
-
-    Initialization
-    Sets up the game board and player data.
-
-    Game Loop
-    Manages turn-based play, input validation, and winner checks.
-
-    Winner Detection
-    Identifies four connected tokens horizontally, vertically, or diagonally.
-
-    Functions
-        initialize: Prepares the board.
-        displayBoard: Prints the grid.
-        makeMove: Validates and performs the token drop.
-        simulateDrop: Animates the drop effect.
-        checkWinner: Determines the game outcome.
-
-Contributing
-
-Contributions are welcome! Please follow these steps:
-
-    Fork the repository.
-    Create a new branch: git checkout -b feature-name.
-    Commit your changes: git commit -m 'Add new feature'.
-    Push to the branch: git push origin feature-name.
-    Create a pull request.
+- Declare a draw when the board fills up with no winner (right now the game doesn't notice)
+- A computer opponent using minimax
